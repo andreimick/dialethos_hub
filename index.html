@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialethos Hub | Gestão Comercial</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">D</div><div><strong>DIALETHOS</strong><small>HUB • OPERAÇÃO COMERCIAL</small></div></div>
+<nav class="nav" id="nav" aria-label="Navegação principal"></nav>
+<div class="sidefoot">Protótipo funcional • Dados locais no navegador<br>Projeto acadêmico 2026
+<div class="sidetools"><button onclick="exportBackup()">Exportar backup</button><button onclick="$('#importFile').click()">Importar backup</button><button onclick="resetData()">Restaurar exemplo</button></div>
+<input type="file" id="importFile" accept="application/json" hidden></div>
+</aside>
+<main class="main">
+<div class="topbar"><div><button class="mobilemenu" aria-label="Abrir menu" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button> <span class="crumb">Dialethos Hub / <b id="crumb">Dashboard</b></span></div><div class="topright"><label class="profilebox">Perfil <select id="profile" aria-label="Perfil de acesso"></select></label><span class="muted" id="today"></span><div class="avatar" id="avatar">AM</div></div></div>
+<div id="views"></div>
+</main>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Cadastro</h2><button class="x" onclick="closeModal()">✕</button></div><form id="modalForm"><div class="formgrid" id="modalFields"></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" type="submit">Salvar</button></div></form></div></div>
+<script src="js/core/utils.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/modal.js"></script>
+<script src="js/core/charts.js"></script>
+<script src="js/core/registry.js"></script>
+<script src="js/core/backup.js"></script>
+<script src="js/modules/visao-geral/dashboard.js"></script>
+<script src="js/modules/comercial/leads.js"></script>
+<script src="js/modules/comercial/speakers.js"></script>
+<script src="js/modules/comercial/proposals.js"></script>
+<script src="js/modules/comercial/templates.js"></script>
+<script src="js/modules/projeto/kanban.js"></script>
+<script src="js/modules/projeto/roadmap.js"></script>
+<script src="js/modules/projeto/process.js"></script>
+<script src="js/modules/governanca/requirements.js"></script>
+<script src="js/modules/governanca/users.js"></script>
+<script src="js/modules/governanca/logs.js"></script>
+<script src="js/modules/governanca/architecture.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
