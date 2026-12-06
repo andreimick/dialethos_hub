@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialethos Hub | Gestão Comercial</title>
+<style>
+/* base.css — gerado a partir do arquivo original */
+:root{--navy:#142b4d;--blue:#2563eb;--cyan:#12b8c8;--ink:#172338;--muted:#718096;--bg:#f4f7fb;--line:#e5ebf3;--white:#fff;--green:#16a36a;--amber:#d99519;--red:#d84b55;--purple:#8064cf;--shadow:0 8px 28px rgba(20,43,77,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.sub{color:var(--muted);margin:0}
+.muted{color:var(--muted)}
+.footnote{font-size:11px;color:var(--muted);margin-top:15px}
+</style>
+<style>
+/* layout.css — gerado a partir do arquivo original */
+.app{display:flex;min-height:100vh}
+.sidebar{width:252px;background:linear-gradient(180deg,#102746,#173b63);color:#fff;padding:24px 16px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;padding:0 10px 28px}
+.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#22c6d3,#3578ee);display:grid;place-items:center;font-weight:800;font-size:17px}
+.brand strong{font-size:17px;letter-spacing:.3px}
+.brand small{display:block;color:#a9c3df;font-size:10px;letter-spacing:1.5px}
+.navlabel{color:#8eabc9;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1.3px;padding:14px 12px 7px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:9px;background:transparent;color:#c9d8e8;margin:2px 0;font-weight:500}
+.nav button:hover,.nav button.active{background:#ffffff1b;color:white}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidefoot{margin:26px 8px 0;padding:15px 10px;border-top:1px solid #ffffff20;color:#a9c3df;font-size:11px}
+.main{margin-left:252px;width:calc(100% - 252px);padding:26px 32px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.crumb{color:var(--muted);font-size:12px}
+.topright{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#dceafe;color:#1d4ed8;font-weight:700}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.pagehead h1{font-size:27px;margin:4px 0 3px;color:#142b4d}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.two{grid-template-columns:1.35fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.section{display:none}
+.section.active{display:block}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.mobilemenu{display:none}
+
+.sidetools{display:grid;gap:6px;margin-top:12px}
+.sidetools button{background:#ffffff14;color:#c9d8e8;border-radius:8px;padding:7px 10px;font-size:12px;text-align:left}
+.sidetools button:hover{background:#ffffff26;color:#fff}
+</style>
+<style>
+/* components.css — gerado a partir do arquivo original */
+.btn{padding:9px 14px;border-radius:8px;background:var(--blue);color:white;font-weight:650;box-shadow:0 4px 10px #2563eb20}
+.btn:hover{filter:brightness(.96)}
+.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:6px 9px;font-size:12px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}
+.stat{display:flex;justify-content:space-between;align-items:flex-start}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .num{font-size:27px;font-weight:750;color:var(--navy);margin-top:7px}
+.stat .symbol{width:38px;height:38px;border-radius:11px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:18px}
+.stat .hint{font-size:11px;color:var(--muted);margin-top:3px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.tablewrap{overflow:auto}
+.search{padding:9px 12px;border:1px solid var(--line);border-radius:8px;min-width:220px;background:white}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;color:#8290a3;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:13px 10px;border-bottom:1px solid #edf1f6;font-size:12px}
+tbody tr:hover{background:#fafcff}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:700;background:#edf2f8;color:#526174}
+.pill.green{background:#e5f7ef;color:#168657}
+.pill.amber{background:#fff4dc;color:#a36b08}
+.pill.red{background:#ffeaeb;color:#bf3e49}
+.pill.blue{background:#e9f1ff;color:#255dc1}
+.pill.purple{background:#f0ebff;color:#6c50bb}
+.progress{height:7px;background:#e9eef5;border-radius:9px;overflow:hidden;margin-top:9px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#14b8c8)}
+.compare .card{box-shadow:none}
+.modal{display:none;position:fixed;inset:0;background:#0c1b2f88;z-index:20;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.dialog{width:min(560px,100%);background:white;border-radius:14px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 20px 70px #08172b55}
+.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.dialoghead h2{margin:0;color:var(--navy);font-size:19px}
+.x{background:#f0f3f8;border-radius:7px;padding:5px 10px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#627189}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;outline:none}
+.field textarea{min-height:75px;resize:vertical}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.notice{padding:12px 14px;border-radius:9px;background:#eff6ff;color:#315a96;font-size:12px;margin-bottom:14px}
+
+/* Toast e seletor de perfil */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;box-shadow:var(--shadow);z-index:40;max-width:90vw}
+.profilebox{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.profilebox select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+</style>
+<style>
+/* pages.css — gerado a partir do arquivo original */
+.chartbox{height:230px;position:relative;margin-top:12px}
+.chartbox canvas{width:100%;height:100%}
+.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.filter{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;overflow:auto;padding-bottom:8px}
+.kan-col{background:#edf1f7;border-radius:12px;padding:12px;min-height:300px}
+.kan-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;margin-bottom:12px}
+.count{background:white;border-radius:20px;padding:2px 7px;color:#66758a}
+.task{background:white;border:1px solid #e4eaf2;border-radius:9px;padding:12px;margin-bottom:9px;box-shadow:0 3px 10px #10274608;cursor:grab}
+.task strong{display:block;font-size:12px;margin-bottom:8px}
+.task small{color:var(--muted)}
+.taskfoot{display:flex;justify-content:space-between;margin-top:10px;align-items:center}
+.sprints{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.sprint{border:1px solid var(--line);border-radius:10px;padding:12px;background:white}
+.sprint b{color:var(--blue)}
+.sprint strong{display:block;font-size:18px;margin:6px 0}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.flowbox{padding:12px 15px;border:1px solid #cbd8e8;border-radius:9px;background:#f8fbff;min-width:125px;text-align:center;font-size:12px;font-weight:650}
+.arrow{color:#8ba0b9;font-size:19px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare h3{display:flex;justify-content:space-between}
+.bullet{padding-left:18px;color:#526174}
+.bullet li{margin:9px 0}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.rolegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.role{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+.role b{display:block;margin-bottom:6px;color:var(--navy)}
+.role small{color:var(--muted)}
+.req{display:grid;grid-template-columns:60px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.req b{color:var(--blue);font-size:11px}
+.req span{font-size:12px}
+</style>
+<style>
+/* responsive.css — gerado a partir do arquivo original */
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.sprints{grid-template-columns:repeat(3,1fr)}.rolegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.show{transform:translateX(0)}.main{margin:0;width:100%;padding:18px}.mobilemenu{display:inline-block;background:white;border:1px solid var(--line);padding:8px 10px;border-radius:8px}.pagehead{align-items:flex-start;gap:12px;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.three,.compare{grid-template-columns:1fr}.sprints{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{gap:10px}.topright{margin-left:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">D</div><div><strong>DIALETHOS</strong><small>HUB • OPERAÇÃO COMERCIAL</small></div></div>
+<nav class="nav" id="nav" aria-label="Navegação principal"></nav>
+<div class="sidefoot">Protótipo funcional • Dados locais no navegador<br>Projeto acadêmico 2026
+<div class="sidetools"><button onclick="exportBackup()">Exportar backup</button><button onclick="$('#importFile').click()">Importar backup</button><button onclick="resetData()">Restaurar exemplo</button></div>
+<input type="file" id="importFile" accept="application/json" hidden></div>
+</aside>
+<main class="main">
+<div class="topbar"><div><button class="mobilemenu" aria-label="Abrir menu" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button> <span class="crumb">Dialethos Hub / <b id="crumb">Dashboard</b></span></div><div class="topright"><label class="profilebox">Perfil <select id="profile" aria-label="Perfil de acesso"></select></label><span class="muted" id="today"></span><div class="avatar" id="avatar">AM</div></div></div>
+<div id="views"></div>
+</main>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Cadastro</h2><button class="x" onclick="closeModal()">✕</button></div><form id="modalForm"><div class="formgrid" id="modalFields"></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" type="submit">Salvar</button></div></form></div></div>
+<script>
+/* Utilitários de DOM e formatação */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pill(s){let c=({'Fechada':'green','Em negociação':'blue','Aguardando retorno':'amber','Aguardando':'amber','Perdida':'red','Encerrada':'','Concluído':'green','Em andamento':'blue','Em revisão':'purple'})[s]||'';return `<span class="pill ${c}">${esc(s)}</span>`}
+function toast(msg){let t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function debounce(fn,ms=150){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+</script>
+<script>
+/* Dados iniciais (seed). Alterados pelo usuário, ficam no localStorage com prefixo dh_ */
+const CONSULTANTS=['Marina Costa','Rafael Lima','André Souza'];
+const seed={
+ leads:[
+ {id:1,client:'Empresa Horizonte',company:'Horizonte S.A.',topic:'Liderança e inovação',date:'2026-12-18',consultant:'Marina Costa',status:'Em atendimento'},
+ {id:2,client:'Carlos Mendes',company:'Grupo Atlas',topic:'Transformação digital',date:'2027-01-22',consultant:'Rafael Lima',status:'Em atendimento'},
+ {id:3,client:'Fernanda Alves',company:'Nexa Corp.',topic:'Cultura organizacional',date:'2027-02-10',consultant:'André Souza',status:'Aguardando'},
+ {id:4,client:'Juliana Prado',company:'Vértice',topic:'Vendas e experiência',date:'2027-03-05',consultant:'Marina Costa',status:'Em atendimento'}
+ ],
+ speakers:[
+ {id:1,name:'Ana Beatriz',topic:'Liderança',value:18000,date:'2026-11-15',origin:'Assessoria'},
+ {id:2,name:'Ricardo Torres',topic:'Inovação e tecnologia',value:22000,date:'2026-10-28',origin:'E-mail'},
+ {id:3,name:'Mariana Lopes',topic:'Cultura organizacional',value:15000,date:'2026-11-03',origin:'Assessoria'}
+ ],
+ values:[
+ {speaker:'Ana Beatriz',value:18000,date:'2026-11-15',origin:'Assessoria',user:'Equipe administrativa'},
+ {speaker:'Ricardo Torres',value:22000,date:'2026-10-28',origin:'E-mail',user:'Equipe administrativa'},
+ {speaker:'Mariana Lopes',value:15000,date:'2026-11-03',origin:'Assessoria',user:'Equipe administrativa'}
+ ],
+ proposals:[
+ {id:1,client:'Empresa Horizonte',speaker:'Ana Beatriz',consultant:'Marina Costa',value:18000,status:'Em negociação'},
+ {id:2,client:'Grupo Atlas',speaker:'Ricardo Torres',consultant:'Rafael Lima',value:22000,status:'Aguardando retorno'},
+ {id:3,client:'Nexa Corp.',speaker:'Mariana Lopes',consultant:'André Souza',value:15000,status:'Fechada'},
+ {id:4,client:'Vértice',speaker:'Ana Beatriz',consultant:'Marina Costa',value:18000,status:'Perdida'}
+ ],
+ templates:[
+ {id:1,title:'Envio de proposta comercial',subject:'Proposta de palestra | {{empresa}}',body:'Olá, {{cliente}}!\\n\\nConforme nossa conversa, encaminhamos a proposta para o evento {{evento}}.\\n\\nFicamos à disposição para esclarecer dúvidas.\\n\\nAtenciosamente,\\nEquipe Dialethos.'},
+ {id:2,title:'Solicitação de atualização à assessoria',subject:'Atualização de valor e disponibilidade | {{palestrante}}',body:'Olá!\\n\\nPoderiam confirmar o valor vigente e a disponibilidade de {{palestrante}} para o evento em {{data}}?\\n\\nObrigado,\\nEquipe Dialethos.'}
+ ],
+ tasks:[
+ {id:1,title:'Validar requisitos',sprint:1,points:3,status:'Em andamento',owner:'Andrei'},
+ {id:2,title:'Modelo lógico e banco',sprint:1,points:5,status:'A fazer',owner:'Gabriel'},
+ {id:3,title:'Arquitetura em três camadas',sprint:1,points:3,status:'A fazer',owner:'Gustavo'},
+ {id:4,title:'Mapeamento AS IS / TO BE',sprint:1,points:3,status:'Concluído',owner:'Equipe'},
+ {id:5,title:'Acesso RBAC e usuários',sprint:2,points:8,status:'Backlog',owner:'Equipe'},
+ {id:6,title:'Cadastro e histórico de valores',sprint:2,points:8,status:'Backlog',owner:'Equipe'},
+ {id:7,title:'Cadastros operacionais',sprint:2,points:5,status:'Backlog',owner:'Equipe'},
+ {id:8,title:'Testes de acesso',sprint:2,points:5,status:'Backlog',owner:'Equipe'},
+ {id:9,title:'Distribuição de leads',sprint:3,points:8,status:'Backlog',owner:'Equipe'},
+ {id:10,title:'Gestão de propostas',sprint:3,points:8,status:'Backlog',owner:'Equipe'},
+ {id:11,title:'Templates de e-mail',sprint:3,points:4,status:'Backlog',owner:'Equipe'},
+ {id:12,title:'Notificações',sprint:3,points:4,status:'Backlog',owner:'Equipe'},
+ {id:13,title:'Dashboard e indicadores',sprint:4,points:8,status:'Backlog',owner:'Equipe'},
+ {id:14,title:'Logs de auditoria',sprint:4,points:5,status:'Backlog',owner:'Equipe'},
+ {id:15,title:'Estudo de integração CRM',sprint:4,points:4,status:'Backlog',owner:'Equipe'},
+ {id:16,title:'Segurança e backup',sprint:4,points:3,status:'Backlog',owner:'Equipe'},
+ {id:17,title:'Testes integrados',sprint:5,points:5,status:'Backlog',owner:'Equipe'},
+ {id:18,title:'Homologação',sprint:5,points:5,status:'Backlog',owner:'Equipe'},
+ {id:19,title:'Implantação',sprint:5,points:6,status:'Backlog',owner:'Equipe'},
+ {id:20,title:'Relatório final',sprint:5,points:5,status:'Backlog',owner:'Equipe'}
+ ],
+ users:[
+ {name:'Andrei Mick',email:'andrei@dialethos.local',role:'Administrador',status:'Ativo'},
+ {name:'Gabriel Damasceno',email:'gabriel@dialethos.local',role:'Equipe administrativa',status:'Ativo'},
+ {name:'Gustavo Guedes',email:'gustavo@dialethos.local',role:'Consultor comercial',status:'Ativo'}
+ ],
+ logs:[]
+};
+</script>
+<script>
+/* Persistência em localStorage (prefixo dh_) e registro de auditoria */
+const STORE_PREFIX='dh_',MAX_LOGS=500;
+function load(key){try{const v=localStorage.getItem(STORE_PREFIX+key);return v===null?structuredClone(seed[key]):JSON.parse(v)}catch(e){return structuredClone(seed[key])}}
+let db={};Object.keys(seed).forEach(k=>db[k]=load(k));
+function save(k){try{localStorage.setItem(STORE_PREFIX+k,JSON.stringify(db[k]))}catch(e){toast('Não foi possível salvar no navegador.')}}
+function saveAll(){Object.keys(seed).forEach(save)}
+function log(action,entity,detail){
+  db.logs.unshift({date:new Date().toLocaleString('pt-BR'),user:DH.user().name,action,entity,detail});
+  if(db.logs.length>MAX_LOGS)db.logs.length=MAX_LOGS;
+  save('logs');toast(action+(detail?' · '+detail:''));
+}
+</script>
+<script>
+/* Modal de formulário reutilizável: openModal(título, campos, aoSalvar) */
+let lastFocus=null;
+function fieldHTML(f){
+  const req=f.required?'required':'',v=esc(f.value??'');
+  const ctl=f.type==='select'
+    ?`<select name="${f.name}" ${req}>${f.options.map(o=>`<option ${o===f.value?'selected':''}>${esc(o)}</option>`).join('')}</select>`
+    :f.type==='textarea'?`<textarea name="${f.name}" ${req}>${v}</textarea>`
+    :`<input name="${f.name}" type="${f.type||'text'}" value="${v}" placeholder="${esc(f.placeholder||'')}" ${req}>`;
+  return `<div class="field ${f.full?'full':''}"><label>${esc(f.label)}</label>${ctl}</div>`;
+}
+function openModal(title,fields,submit){
+  lastFocus=document.activeElement;
+  $('#modalTitle').textContent=title;
+  $('#modalFields').innerHTML=fields.map(fieldHTML).join('');
+  $('#modal').classList.add('open');
+  $('#modalForm').onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(e.target).entries()));closeModal()};
+  $('#modalFields').querySelector('input,select,textarea')?.focus();
+}
+function closeModal(){$('#modal').classList.remove('open');lastFocus?.focus?.()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('open'))closeModal()});
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
+</script>
+<script>
+/* Gráficos em canvas (sem dependências) */
+function chart(id,labels,values,colors,type='bar'){const c=document.getElementById(id);if(!c)return;const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);if(type==='doughnut'){let total=values.reduce((a,b)=>a+b,0)||1,start=-Math.PI/2;values.forEach((v,i)=>{let a=v/total*Math.PI*2;x.beginPath();x.arc(w/2,h/2,Math.min(w,h)*.34,start,start+a);x.arc(w/2,h/2,Math.min(w,h)*.19,start+a,start,true);x.closePath();x.fillStyle=colors[i];x.fill();start+=a});x.fillStyle='#142b4d';x.textAlign='center';x.font='700 22px Arial';x.fillText(total,w/2,h/2+7);return}
+const max=Math.max(...values,1);const pad={l:28,r:12,t:14,b:36};let cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;x.strokeStyle='#e9eef5';x.lineWidth=1;for(let i=0;i<4;i++){let yy=pad.t+ch*i/3;x.beginPath();x.moveTo(pad.l,yy);x.lineTo(w-pad.r,yy);x.stroke()}let bw=Math.min(38,(cw/values.length)*.48);values.forEach((v,i)=>{let xx=pad.l+(i+.5)*cw/values.length,hh=v/max*(ch-8);x.fillStyle=Array.isArray(colors)?colors[i%colors.length]:colors;x.beginPath();if(type==='line'){if(i){let prev=values[i-1],px=pad.l+(i-.5)*cw/values.length,py=pad.t+ch-prev/max*(ch-8);x.strokeStyle='#2563eb';x.lineWidth=2;x.moveTo(px,py);x.lineTo(xx,pad.t+ch-hh);x.stroke()}x.arc(xx,pad.t+ch-hh,3,0,Math.PI*2);x.fill()}else{x.roundRect(xx-bw/2,pad.t+ch-hh,bw,hh,5);x.fill()}x.fillStyle='#718096';x.font='10px Arial';x.textAlign='center';x.fillText(labels[i],xx,h-12);});}
+</script>
+<script>
+/* Registro de módulos, perfis de acesso (RBAC) e roteador.
+   Cada módulo chama DH.register({id,group,icon,label,html,render}) e ganha menu, seção e rota. */
+const DH={
+  pages:{},order:[],current:null,
+  profiles:{
+    'Administrador':{name:'Andrei Mick',initials:'AM',pages:'*'},
+    'Equipe administrativa':{name:'Gabriel Damasceno',initials:'GD',pages:['dashboard','leads','speakers','proposals','templates','logs']},
+    'Consultor comercial':{name:'Gustavo Guedes',initials:'GG',pages:['dashboard','leads','speakers','proposals','templates']},
+    'Gestor':{name:'Gestão Comercial',initials:'GC',pages:['dashboard','kanban','roadmap','process','requirements','logs','architecture']}
+  },
+  profile:(()=>{try{return localStorage.getItem(STORE_PREFIX+'profile')||'Administrador'}catch(e){return 'Administrador'}})(),
+  user(){return this.profiles[this.profile]||this.profiles['Administrador']},
+  can(id){const p=this.user().pages;return p==='*'||p.includes(id)},
+  register(p){this.pages[p.id]=p;this.order.push(p.id)},
+  mount(){
+    $('#views').innerHTML=this.order.map(id=>`<section class="section" id="${id}">${this.pages[id].html}</section>`).join('');
+    $('#profile').innerHTML=Object.keys(this.profiles).map(r=>`<option ${r===this.profile?'selected':''}>${r}</option>`).join('');
+    $('#profile').onchange=e=>this.setProfile(e.target.value);
+    this.buildNav();
+  },
+  buildNav(){
+    let html='',group=null;
+    this.order.filter(id=>this.can(id)).forEach(id=>{const p=this.pages[id];
+      if(p.group!==group){group=p.group;html+=`<div class="navlabel">${group}</div>`}
+      html+=`<button data-page="${id}" class="${id===this.current?'active':''}"><span class="ico">${p.icon}</span>${p.label}</button>`});
+    $('#nav').innerHTML=html;
+    $$('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+    $('#avatar').textContent=this.user().initials;$('#avatar').title=this.user().name;
+  },
+  setProfile(r){
+    this.profile=r;try{localStorage.setItem(STORE_PREFIX+'profile',r)}catch(e){}
+    this.buildNav();if(!this.can(this.current))go('dashboard');else this.refresh();
+    toast('Perfil ativo: '+r);
+  },
+  refresh(){this.show(this.current||'dashboard')},
+  show(id){
+    if(!this.pages[id]||!this.can(id))id='dashboard';
+    this.current=id;
+    $$('.section').forEach(x=>x.classList.toggle('active',x.id===id));
+    $$('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+    $('#crumb').textContent=this.pages[id].label;$('#sidebar').classList.remove('show');
+    this.pages[id].render?.();
+  }
+};
+function go(id){history.replaceState(null,'','#'+id);DH.show(id)}
+</script>
+<script>
+/* Backup, restauração e dados de exemplo (atende RNF12) */
+function exportBackup(){
+  const payload={app:'dialethos-hub',version:1,exportedAt:new Date().toISOString(),data:db};
+  download('dialethos-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  log('Exportou backup','Sistema','JSON');
+}
+function importBackup(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result).data;
+    if(!d||Object.keys(seed).some(k=>!Array.isArray(d[k])))throw new Error('formato');
+    Object.keys(seed).forEach(k=>db[k]=d[k]);saveAll();log('Importou backup','Sistema',file.name);DH.refresh();
+  }catch(e){toast('Arquivo inválido: use um backup exportado pelo Dialethos Hub.')}};
+  r.readAsText(file);
+}
+function resetData(){
+  openModal('Restaurar dados de exemplo',[{name:'c',label:'Isto apaga os dados atuais. Digite RESTAURAR para confirmar.',required:true,full:true}],d=>{
+    if(d.c.trim().toUpperCase()!=='RESTAURAR')return toast('Confirmação incorreta. Nada foi alterado.');
+    Object.keys(seed).forEach(k=>db[k]=structuredClone(seed[k]));saveAll();log('Restaurou dados de exemplo','Sistema','');DH.refresh();
+  });
+}
+</script>
+<script>
+/* Visão geral › Dashboard */
+DH.register({id:'dashboard',group:'Visão geral',icon:'▦',label:'Dashboard',redraw:true,render:()=>{renderDashboard()},
+html:`<div class="pagehead"><div><div class="eyebrow">Visão executiva</div><h1>Dashboard operacional</h1><p class="sub">Acompanhamento da operação comercial em um só lugar.</p></div><button class="btn" onclick="go('leads');openLead()">＋ Novo lead</button></div>
+  <div class="grid stats">
+   <div class="card stat"><div><div class="label">Leads cadastrados</div><div class="num" id="kLeads">0</div><div class="hint">Demandas registradas</div></div><div class="symbol">◎</div></div>
+   <div class="card stat"><div><div class="label">Propostas em andamento</div><div class="num" id="kOpen">0</div><div class="hint">Negociação e aguardando</div></div><div class="symbol">▤</div></div>
+   <div class="card stat"><div><div class="label">Propostas fechadas</div><div class="num" id="kWon">0</div><div class="hint">Status fechada</div></div><div class="symbol">✓</div></div>
+   <div class="card stat"><div><div class="label">Palestrantes cadastrados</div><div class="num" id="kSpeakers">0</div><div class="hint">Base operacional</div></div><div class="symbol">♙</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><h3>Pipeline de propostas</h3><div class="muted">Distribuição por status atual</div><div class="chartbox"><canvas id="pipelineChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#2563eb"></i>Negociação</span><span><i class="dot" style="background:#e6a23c"></i>Aguardando</span><span><i class="dot" style="background:#16a36a"></i>Fechada</span><span><i class="dot" style="background:#d84b55"></i>Perdida</span><span><i class="dot" style="background:#9aa8ba"></i>Encerrada</span></div></div>
+   <div class="card"><h3>Leads por consultor</h3><div class="muted">Responsáveis pelas demandas</div><div class="chartbox"><canvas id="consultantChart"></canvas></div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Atividade recente</h3><div id="recentLogs"></div></div>
+   <div class="card"><h3>Visão rápida do projeto</h3><div class="grid three" style="margin-top:16px">
+    <div><div class="label muted">Atividades</div><div class="num" style="font-size:23px">20</div></div><div><div class="label muted">Pontos</div><div class="num" style="font-size:23px">105</div></div><div><div class="label muted">Duração</div><div class="num" style="font-size:23px">15 sem.</div></div></div>
+    <div class="progress"><span style="width:27.6%"></span></div><p class="footnote">29 pontos entregues no quadro de referência; 105 pontos planejados no roadmap. Progresso demonstrativo do planejamento.</p><button class="btn secondary small" onclick="go('roadmap')">Ver cronograma →</button>
+   </div>
+  </div>`});
+
+function renderDashboard(){ $('#kLeads').textContent=db.leads.length;$('#kOpen').textContent=db.proposals.filter(p=>['Em negociação','Aguardando retorno'].includes(p.status)).length;$('#kWon').textContent=db.proposals.filter(p=>p.status==='Fechada').length;$('#kSpeakers').textContent=db.speakers.length;let statuses=['Em negociação','Aguardando retorno','Fechada','Perdida','Encerrada'];chart('pipelineChart',statuses, statuses.map(s=>db.proposals.filter(p=>p.status===s).length),['#2563eb','#e6a23c','#16a36a','#d84b55','#9aa8ba'],'doughnut');let names=['Marina Costa','Rafael Lima','André Souza'];chart('consultantChart',['Marina','Rafael','André'],names.map(n=>db.leads.filter(l=>l.consultant===n).length),['#2563eb','#14b8c8','#8064cf']);$('#recentLogs').innerHTML=db.logs.slice(0,5).map(l=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(l.action)}</b><div class="muted">${esc(l.entity)} • ${esc(l.date)}</div></div>`).join('')||'<div class="empty">As atividades realizadas aparecerão aqui.</div>'}
+</script>
+<script>
+/* Operação comercial › Leads e distribuição */
+DH.register({id:'leads',group:'Operação comercial',icon:'◎',label:'Leads e distribuição',render:()=>{renderLeads()},
+html:`<div class="pagehead"><div><div class="eyebrow">Operação comercial</div><h1>Leads e distribuição</h1><p class="sub">Cadastro, responsável e acompanhamento das demandas recebidas.</p></div><button class="btn" onclick="openLead()">＋ Cadastrar lead</button></div>
+  <div class="card"><div class="toolbar"><input class="search" id="leadSearch" placeholder="Buscar cliente, empresa ou tema..." oninput="renderLeads()"><select class="filter" id="leadFilter" onchange="renderLeads()"><option value="">Todos os responsáveis</option><option>Marina Costa</option><option>Rafael Lima</option><option>André Souza</option></select></div><div class="tablewrap"><table><thead><tr><th>Cliente / empresa</th><th>Evento</th><th>Data</th><th>Consultor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="leadRows"></tbody></table></div></div>`});
+
+function renderLeads(){let q=($('#leadSearch')?.value||'').toLowerCase(),f=$('#leadFilter')?.value||'';$('#leadRows').innerHTML=db.leads.filter(l=>(!f||l.consultant===f)&&[l.client,l.company,l.topic].join(' ').toLowerCase().includes(q)).map(l=>`<tr><td><b>${esc(l.client)}</b><div class="muted">${esc(l.company)}</div></td><td>${esc(l.topic)}</td><td>${esc(l.date)}</td><td>${esc(l.consultant)}</td><td>${pill(l.status)}</td><td><button class="btn secondary small" onclick="assignLead(${l.id})">Distribuir</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum lead encontrado.</td></tr>'}
+function openLead(){openModal('Cadastrar novo lead',[{name:'client',label:'Nome do contato',required:true},{name:'company',label:'Empresa',required:true},{name:'topic',label:'Tema do evento',required:true},{name:'date',label:'Data do evento',type:'date',required:true},{name:'consultant',label:'Consultor responsável',type:'select',options:CONSULTANTS},{name:'status',label:'Situação',type:'select',options:['Em atendimento','Aguardando']}],d=>{db.leads.push({...d,id:Date.now()});save('leads');log('Cadastrou lead','Lead',d.company);renderLeads();renderDashboard()})}
+function assignLead(id){let l=db.leads.find(x=>x.id===id);openModal('Distribuir lead',[{name:'consultant',label:'Consultor disponível',type:'select',options:CONSULTANTS,value:l.consultant}],d=>{l.consultant=d.consultant;save('leads');log('Distribuiu lead','Lead',l.company+' → '+d.consultant);renderLeads();renderDashboard()})}
+</script>
+<script>
+/* Operação comercial › Palestrantes e valores */
+DH.register({id:'speakers',group:'Operação comercial',icon:'♙',label:'Palestrantes e valores',render:()=>{renderSpeakers()},
+html:`<div class="pagehead"><div><div class="eyebrow">Base de especialistas</div><h1>Palestrantes e valores</h1><p class="sub">Consulta de palestrantes e histórico de atualizações de valores.</p></div><button class="btn" onclick="openSpeaker()">＋ Novo palestrante</button></div>
+  <div class="notice">Regra de negócio: uma atualização não sobrescreve o registro anterior. O valor anterior é preservado no histórico, com origem, data e usuário responsável.</div>
+  <div class="card"><div class="toolbar"><input class="search" id="speakerSearch" placeholder="Buscar nome ou tema..." oninput="renderSpeakers()"></div><div class="tablewrap"><table><thead><tr><th>Palestrante</th><th>Área / tema</th><th>Valor atual</th><th>Vigência</th><th>Origem</th><th>Ações</th></tr></thead><tbody id="speakerRows"></tbody></table></div></div>
+  <div class="card" style="margin-top:16px"><h3>Histórico de valores</h3><div class="tablewrap"><table><thead><tr><th>Palestrante</th><th>Valor</th><th>Data</th><th>Origem</th><th>Responsável</th></tr></thead><tbody id="valueRows"></tbody></table></div></div>`});
+
+function renderSpeakers(){let q=($('#speakerSearch')?.value||'').toLowerCase();$('#speakerRows').innerHTML=db.speakers.filter(s=>(s.name+s.topic).toLowerCase().includes(q)).map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.topic)}</td><td><b>${money(s.value)}</b></td><td>${esc(s.date)}</td><td>${esc(s.origin)}</td><td><button class="btn secondary small" onclick="updateValue(${s.id})">Atualizar valor</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum palestrante.</td></tr>';$('#valueRows').innerHTML=db.values.slice().reverse().map(v=>`<tr><td>${esc(v.speaker)}</td><td>${money(v.value)}</td><td>${esc(v.date)}</td><td>${esc(v.origin)}</td><td>${esc(v.user)}</td></tr>`).join('')}
+function openSpeaker(){openModal('Cadastrar palestrante',[{name:'name',label:'Nome',required:true},{name:'topic',label:'Área / tema',required:true},{name:'value',label:'Valor (R$)',type:'number',required:true},{name:'date',label:'Data de referência',type:'date',required:true},{name:'origin',label:'Origem da informação',type:'select',options:['Assessoria','E-mail','Telefone','Outro']}],d=>{let s={...d,id:Date.now(),value:Number(d.value)};db.speakers.push(s);db.values.push({speaker:s.name,value:s.value,date:s.date,origin:s.origin,user:'Andrei Mick'});save('speakers');save('values');log('Cadastrou palestrante','Palestrante',s.name);renderSpeakers()})}
+function updateValue(id){let s=db.speakers.find(x=>x.id===id);openModal('Atualizar valor • '+s.name,[{name:'value',label:'Novo valor (R$)',type:'number',required:true},{name:'date',label:'Data de vigência',type:'date',required:true},{name:'origin',label:'Origem',type:'select',options:['Assessoria','E-mail','Telefone','Outro']},{name:'note',label:'Observações',type:'textarea',full:true}],d=>{s.value=Number(d.value);s.date=d.date;s.origin=d.origin;db.values.push({speaker:s.name,value:s.value,date:s.date,origin:s.origin,user:'Andrei Mick'});save('speakers');save('values');log('Atualizou valor','Palestrante',s.name+' • '+money(s.value));renderSpeakers()})}
+</script>
+<script>
+/* Operação comercial › Propostas */
+DH.register({id:'proposals',group:'Operação comercial',icon:'▤',label:'Propostas',render:()=>{renderProposals()},
+html:`<div class="pagehead"><div><div class="eyebrow">Negociação</div><h1>Propostas comerciais</h1><p class="sub">Acompanhe o ciclo de vida e mantenha o status atualizado.</p></div><button class="btn" onclick="openProposal()">＋ Nova proposta</button></div>
+  <div class="card"><div class="toolbar"><input class="search" id="proposalSearch" placeholder="Buscar cliente ou palestrante..." oninput="renderProposals()"><select class="filter" id="proposalFilter" onchange="renderProposals()"><option value="">Todos os status</option><option>Em negociação</option><option>Aguardando retorno</option><option>Fechada</option><option>Perdida</option><option>Encerrada</option></select></div><div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Palestrante(s)</th><th>Consultor</th><th>Valor</th><th>Status</th><th>Atualizar</th></tr></thead><tbody id="proposalRows"></tbody></table></div></div>`});
+
+function renderProposals(){let q=($('#proposalSearch')?.value||'').toLowerCase(),f=$('#proposalFilter')?.value||'';$('#proposalRows').innerHTML=db.proposals.filter(p=>(!f||p.status===f)&&(p.client+p.speaker).toLowerCase().includes(q)).map(p=>`<tr><td><b>${esc(p.client)}</b></td><td>${esc(p.speaker)}</td><td>${esc(p.consultant)}</td><td>${money(p.value)}</td><td>${pill(p.status)}</td><td><select class="filter" onchange="changeProposal(${p.id},this.value)">${['Em negociação','Aguardando retorno','Fechada','Perdida','Encerrada'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhuma proposta encontrada.</td></tr>'}
+function openProposal(){openModal('Nova proposta',[{name:'client',label:'Cliente / empresa',required:true},{name:'speaker',label:'Palestrante',type:'select',options:db.speakers.map(s=>s.name)},{name:'consultant',label:'Consultor',type:'select',options:CONSULTANTS},{name:'value',label:'Valor (R$)',type:'number',required:true},{name:'status',label:'Status',type:'select',options:['Em negociação','Aguardando retorno','Fechada','Perdida','Encerrada']}],d=>{db.proposals.push({...d,id:Date.now(),value:Number(d.value)});save('proposals');log('Criou proposta','Proposta',d.client);renderProposals();renderDashboard()})}
+function changeProposal(id,status){let p=db.proposals.find(x=>x.id===id);p.status=status;save('proposals');log('Alterou status','Proposta',p.client+' → '+status);renderProposals();renderDashboard()}
+</script>
+<script>
+/* Operação comercial › Templates de e-mail */
+DH.register({id:'templates',group:'Operação comercial',icon:'✉',label:'Templates de e-mail',render:()=>{renderTemplates()},
+html:`<div class="pagehead"><div><div class="eyebrow">Comunicação padronizada</div><h1>Templates de e-mail</h1><p class="sub">Modelos reutilizáveis para apoiar a comunicação comercial.</p></div><button class="btn" onclick="openTemplate()">＋ Novo template</button></div>
+  <div class="grid two" id="templateCards"></div>`});
+
+function renderTemplates(){$('#templateCards').innerHTML=db.templates.map(t=>`<div class="card"><h3>${esc(t.title)}</h3><p class="muted">Assunto: ${esc(t.subject)}</p><pre style="white-space:pre-wrap;font:12px/1.6 inherit;background:#f7f9fc;padding:12px;border-radius:8px">${esc(t.body)}</pre><button class="btn secondary small" onclick="copyTemplate(${t.id})">Copiar texto</button></div>`).join('')}
+function openTemplate(){openModal('Novo template',[{name:'title',label:'Nome do template',required:true},{name:'subject',label:'Assunto',required:true},{name:'body',label:'Conteúdo',type:'textarea',full:true,required:true}],d=>{db.templates.push({...d,id:Date.now()});save('templates');log('Criou template','E-mail',d.title);renderTemplates()})}
+function copyTemplate(id){let t=db.templates.find(x=>x.id===id);navigator.clipboard?.writeText('Assunto: '+t.subject+'\\n\\n'+t.body);alert('Texto do template copiado (se permitido pelo navegador).')}
+</script>
+<script>
+/* Gestão do projeto › Quadro Kanban */
+DH.register({id:'kanban',group:'Gestão do projeto',icon:'▥',label:'Quadro Kanban',render:()=>{renderKanban()},
+html:`<div class="pagehead"><div><div class="eyebrow">Gestão do projeto</div><h1>Quadro Kanban</h1><p class="sub">Arraste os cartões entre as etapas para atualizar o fluxo.</p></div><button class="btn" onclick="openTask()">＋ Nova atividade</button></div>
+  <div class="grid stats">
+   <div class="card stat"><div><div class="label">Backlog planejado</div><div class="num">20</div><div class="hint">Atividades no projeto</div></div><div class="symbol">▥</div></div>
+   <div class="card stat"><div><div class="label">Esforço estimado</div><div class="num">105</div><div class="hint">Pontos • ≈ 420 horas</div></div><div class="symbol">◷</div></div>
+   <div class="card stat"><div><div class="label">Concluído no quadro-base</div><div class="num">29</div><div class="hint">Pontos entregues informados</div></div><div class="symbol">✓</div></div>
+   <div class="card stat"><div><div class="label">Velocidade alvo</div><div class="num">20–26</div><div class="hint">Pontos por Sprint</div></div><div class="symbol">↗</div></div>
+  </div>
+  <div class="notice">Limites WIP definidos no planejamento: A fazer até 6 cartões; Em andamento até 3 (1 por integrante); Em revisão até 2. O protótipo sinaliza quando um limite é ultrapassado.</div>
+  <div class="kanban" id="kanbanBoard"></div>
+  <p class="footnote">O PDF informa 20 atividades no backlog, mas não apresenta a descrição individual de todas elas. Os cartões iniciais reproduzem as atividades explicitamente identificadas no quadro e no cronograma; novas atividades podem ser adicionadas.</p>`});
+
+function renderKanban(){let cols=['Backlog','A fazer','Em andamento','Em revisão','Concluído'];let caps={'A fazer':6,'Em andamento':3,'Em revisão':2};$('#kanbanBoard').innerHTML=cols.map(col=>{let tasks=db.tasks.filter(t=>t.status===col);return `<div class="kan-col" ondragover="event.preventDefault()" ondrop="dropTask(event,'${col}')"><div class="kan-head"><span>${col.toUpperCase()}</span><span class="count">${tasks.length}${caps[col]?' / '+caps[col]:''}</span></div>${tasks.map(t=>`<div class="task" draggable="true" ondragstart="dragTask(event,${t.id})"><strong>${esc(t.title)}</strong><small>Sprint ${t.sprint} • ${t.points} pts</small><div class="taskfoot"><small>${esc(t.owner)}</small><button class="btn secondary small" onclick="editTask(${t.id})">Editar</button></div></div>`).join('')||'<div class="empty">Sem cartões</div>'}</div>`}).join('')}
+let dragged=null;function dragTask(e,id){dragged=id;e.dataTransfer.setData('text/plain',id)}function dropTask(e,col){e.preventDefault();let id=Number(e.dataTransfer.getData('text/plain'))||dragged;let t=db.tasks.find(x=>x.id===id);if(!t)return;let cap={'A fazer':6,'Em andamento':3,'Em revisão':2};if(cap[col]&&db.tasks.filter(x=>x.status===col).length>=cap[col]){alert('Limite WIP atingido para '+col+'.');return}t.status=col;save('tasks');log('Movimentou cartão','Atividade',t.title+' → '+col);renderKanban()}
+function openTask(){openModal('Nova atividade Kanban',[{name:'title',label:'Título da atividade',required:true},{name:'sprint',label:'Sprint',type:'select',options:['1','2','3','4','5']},{name:'points',label:'Pontos',type:'number',required:true},{name:'owner',label:'Responsável',type:'select',options:['Andrei','Gabriel','Gustavo','Equipe']},{name:'status',label:'Etapa',type:'select',options:['Backlog','A fazer','Em andamento','Em revisão','Concluído']}],d=>{db.tasks.push({...d,id:Date.now(),sprint:Number(d.sprint),points:Number(d.points)});save('tasks');log('Criou atividade','Kanban',d.title);renderKanban()})}
+function editTask(id){let t=db.tasks.find(x=>x.id===id);openModal('Editar atividade',[{name:'title',label:'Título',value:t.title,required:true},{name:'sprint',label:'Sprint',type:'select',options:['1','2','3','4','5'],value:String(t.sprint)},{name:'points',label:'Pontos',type:'number',value:t.points,required:true},{name:'owner',label:'Responsável',value:t.owner},{name:'status',label:'Etapa',type:'select',options:['Backlog','A fazer','Em andamento','Em revisão','Concluído'],value:t.status}],d=>{Object.assign(t,d,{sprint:Number(d.sprint),points:Number(d.points)});save('tasks');log('Editou atividade','Kanban',t.title);renderKanban()})}
+</script>
+<script>
+/* Gestão do projeto › Sprints e cronograma */
+DH.register({id:'roadmap',group:'Gestão do projeto',icon:'◷',label:'Sprints e cronograma',redraw:true,render:()=>{renderRoadmap()},
+html:`<div class="pagehead"><div><div class="eyebrow">Planejamento e entregas</div><h1>Cronograma de Sprints</h1><p class="sub">Roadmap de 15 semanas, conforme o planejamento Kanban.</p></div></div>
+  <div class="card"><h3>Distribuição dos 105 pontos planejados</h3><div class="sprints" id="sprintCards"></div><div class="chartbox" style="height:260px"><canvas id="sprintChart"></canvas></div></div>
+  <div class="card" style="margin-top:16px"><h3>Detalhamento das entregas</h3><div class="tablewrap"><table><thead><tr><th>Sprint</th><th>Semanas</th><th>Meta principal</th><th>Pontos</th></tr></thead><tbody id="sprintRows"></tbody></table></div></div>
+  <div class="card" style="margin-top:16px"><h3>Parâmetros de capacidade e políticas WIP</h3><div class="grid three" style="margin-top:12px"><div><b>≈ 140h</b><p class="muted">Carga estimada por integrante em 15 semanas</p></div><div><b>6 cartões</b><p class="muted">Máximo em A fazer</p></div><div><b>3 cartões</b><p class="muted">Máximo em andamento, um por integrante</p></div></div></div>`});
+
+const sprints=[['Sprint 1','Semanas 1 a 3','Fundação: requisitos validados, banco e arquitetura',14],['Sprint 2','Semanas 4 a 6','Acesso RBAC, cadastros e histórico de valores',26],['Sprint 3','Semanas 7 a 9','Distribuição de leads, propostas e templates',24],['Sprint 4','Semanas 10 a 12','Dashboard, logs de auditoria e estudo de CRM',20],['Sprint 5','Semanas 13 a 15','Testes, homologação, implantação e relatório final',21]];
+function renderRoadmap(){$('#sprintCards').innerHTML=sprints.map(s=>`<div class="sprint"><b>${s[0]}</b><strong>${s[3]} pts</strong><small class="muted">${s[1]}</small><div class="progress"><span style="width:${s[3]/26*100}%"></span></div></div>`).join('');$('#sprintRows').innerHTML=sprints.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td><b>${s[3]} pts</b></td></tr>`).join('');chart('sprintChart',sprints.map(s=>s[0]),sprints.map(s=>s[3]),'#2563eb')}
+</script>
+<script>
+/* Gestão do projeto › Processos AS IS / TO BE */
+DH.register({id:'process',group:'Gestão do projeto',icon:'⇄',label:'Processos AS IS / TO BE',render:()=>{},
+html:`<div class="pagehead"><div><div class="eyebrow">Gestão de processos • BPMN</div><h1>Processos AS IS / TO BE</h1><p class="sub">Comparação do fluxo atual com o processo futuro apoiado pelo Hub.</p></div></div>
+  <div class="compare">
+   <div class="card"><h3>AS IS <span class="pill red">Atual</span></h3><p class="muted">Fluxo apoiado por CRM, e-mail e Telegram, com etapas manuais e descentralizadas.</p><div class="flow"><div class="flowbox">Cliente solicita proposta</div><span class="arrow">→</span><div class="flowbox">Administrativo recebe lead</div><span class="arrow">→</span><div class="flowbox">Consulta disponibilidade via Telegram</div><span class="arrow">→</span><div class="flowbox">Encaminha por e-mail</div><span class="arrow">→</span><div class="flowbox">Consultor consulta CRM</div><span class="arrow">→</span><div class="flowbox">Consulta assessoria se valor desatualizado</div><span class="arrow">→</span><div class="flowbox">Monta e envia proposta</div><span class="arrow">→</span><div class="flowbox">Cliente aprova ou recusa</div></div><ul class="bullet"><li>Distribuição informal de leads.</li><li>Atualização manual de valores no CRM.</li><li>Histórico disperso entre mensagens e e-mails.</li><li>Indicadores não centralizados.</li></ul></div>
+   <div class="card"><h3>TO BE <span class="pill green">Proposto</span></h3><p class="muted">Fluxo centralizado no Dialethos Hub, com registro formal e histórico rastreável.</p><div class="flow"><div class="flowbox">Cliente solicita proposta</div><span class="arrow">→</span><div class="flowbox">Lead cadastrado no Hub</div><span class="arrow">→</span><div class="flowbox">Hub exibe consultores disponíveis</div><span class="arrow">→</span><div class="flowbox">Administrativo valida atribuição</div><span class="arrow">→</span><div class="flowbox">Consultor recebe notificação</div><span class="arrow">→</span><div class="flowbox">Consulta palestrantes e histórico</div><span class="arrow">→</span><div class="flowbox">Template e envio da proposta</div><span class="arrow">→</span><div class="flowbox">Status e dashboard atualizados</div></div><ul class="bullet"><li>Distribuição formal com responsável registrado.</li><li>Histórico de valores com origem e usuário.</li><li>Templates padronizados de e-mail.</li><li>Indicadores operacionais e rastreabilidade.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Comparação por dimensão</h3><div class="tablewrap"><table><thead><tr><th>Dimensão</th><th>AS IS — Atual</th><th>TO BE — Proposto</th></tr></thead><tbody><tr><td>Comunicação interna</td><td>Telegram e e-mail externos</td><td>Registro centralizado no Hub</td></tr><tr><td>Valores de palestrantes</td><td>Atualização manual, sem histórico</td><td>Histórico estruturado e vigências</td></tr><tr><td>Distribuição de leads</td><td>Informal via chat</td><td>Registro formal com validação</td></tr><tr><td>Propostas</td><td>Registros manuais</td><td>Status organizado e centralizado</td></tr><tr><td>Automação</td><td>Inexistente ou pontual</td><td>Templates e fluxo apoiado</td></tr><tr><td>Indicadores</td><td>Não centralizados</td><td>Dashboard com KPIs e filtros</td></tr><tr><td>Segurança</td><td>Parcialmente controlada</td><td>Perfis, logs, HTTPS e backup</td></tr></tbody></table></div></div>`});
+
+
+</script>
+<script>
+/* Governança › Requisitos do sistema */
+DH.register({id:'requirements',group:'Governança',icon:'☷',label:'Requisitos do sistema',render:()=>{renderReq()},
+html:`<div class="pagehead"><div><div class="eyebrow">Engenharia de software</div><h1>Requisitos do sistema</h1><p class="sub">Requisitos funcionais e não funcionais levantados no PCG.</p></div></div>
+  <div class="card"><div class="toolbar"><h3>Requisitos funcionais (RF01–RF21)</h3><input class="search" id="reqSearch" placeholder="Filtrar requisitos..." oninput="filterReq()"></div><div id="rfList"></div></div>
+  <div class="card" style="margin-top:16px"><h3>Requisitos não funcionais (RNF01–RNF14)</h3><div id="rnfList"></div></div>`});
+
+const rf=['Permitir cadastro de leads recebidos','Registrar dados do cliente: nome, empresa, contato e observações','Registrar dados do evento: tema, data, local, formato e público','Cadastrar palestrantes','Consultar palestrantes por nome, tema, área ou valor','Registrar valores dos palestrantes','Manter histórico de atualizações de valores','Registrar disponibilidade dos consultores','Distribuir leads entre consultores disponíveis','Registrar consultor responsável por lead ou proposta','Acompanhar status das propostas','Classificar proposta: negociação, aguardando retorno, fechada, perdida ou encerrada','Registrar respostas das assessorias','Utilizar templates para envio de e-mails comerciais','Gerar dashboard com indicadores operacionais','Consultar histórico de alterações em leads, propostas e valores','Permitir validação administrativa da distribuição de leads','Notificar consultor quando novo lead for atribuído','Cadastrar usuários','Controlar perfis de acesso','Registrar logs de alterações relevantes'];
+const rnf=['Interface simples e de fácil utilização','Acesso apenas por usuários autorizados','Controle de acesso por perfil','Segurança das informações comerciais','Histórico das principais alterações','Boa disponibilidade durante horário comercial','Permitir integração futura com o CRM','Tempo de resposta adequado nas consultas','Permitir manutenção e evolução dos módulos','Reduzir dependência de comunicação externa em processos críticos','Comunicação segura por HTTPS em ambiente web','Rotina de backup dos dados','Logs para auditoria de alterações importantes','Proteção de informações sensíveis contra acesso indevido'];
+function renderReq(){ $('#rfList').innerHTML=rf.map((r,i)=>`<div class="req"><b>RF${String(i+1).padStart(2,'0')}</b><span>${r}</span><span class="pill blue">Funcional</span></div>`).join('');$('#rnfList').innerHTML=rnf.map((r,i)=>`<div class="req"><b>RNF${String(i+1).padStart(2,'0')}</b><span>${r}</span><span class="pill purple">Qualidade</span></div>`).join('')}
+function filterReq(){let q=$('#reqSearch').value.toLowerCase();$$('#rfList .req').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?'grid':'none')}
+</script>
+<script>
+/* Governança › Usuários e permissões */
+DH.register({id:'users',group:'Governança',icon:'♧',label:'Usuários e permissões',render:()=>{renderUsers()},
+html:`<div class="pagehead"><div><div class="eyebrow">Governança e controle</div><h1>Usuários e permissões</h1><p class="sub">Perfis de acesso baseados em RBAC (Role-Based Access Control).</p></div><button class="btn" onclick="openUser()">＋ Novo usuário</button></div>
+  <div class="rolegrid">
+   <div class="role"><b>Administrador</b><small>Gerencia usuários, permissões e configurações do sistema.</small></div>
+   <div class="role"><b>Equipe administrativa</b><small>Cadastra leads, valida distribuição, atualiza informações e acompanha propostas.</small></div>
+   <div class="role"><b>Consultor comercial</b><small>Acessa leads atribuídos, consulta palestrantes, monta propostas e atualiza status.</small></div>
+   <div class="role"><b>Gestor</b><small>Visualiza dashboards, indicadores e relatórios operacionais.</small></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="toolbar"><h3>Usuários cadastrados</h3></div><div class="tablewrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th></tr></thead><tbody id="userRows"></tbody></table></div></div>`});
+
+function renderUsers(){$('#userRows').innerHTML=db.users.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${pill(u.status)}</td></tr>`).join('')}
+function openUser(){openModal('Novo usuário',[{name:'name',label:'Nome',required:true},{name:'email',label:'E-mail',type:'email',required:true},{name:'role',label:'Perfil',type:'select',options:['Administrador','Equipe administrativa','Consultor comercial','Gestor']}],d=>{db.users.push({...d,status:'Ativo'});save('users');log('Cadastrou usuário','Usuário',d.name);renderUsers()})}
+</script>
+<script>
+/* Governança › Logs e auditoria */
+DH.register({id:'logs',group:'Governança',icon:'◴',label:'Logs e auditoria',render:()=>{renderLogs()},
+html:`<div class="pagehead"><div><div class="eyebrow">Rastreabilidade</div><h1>Logs e auditoria</h1><p class="sub">Registro das principais ações realizadas no protótipo.</p></div><button class="btn secondary" onclick="exportLogs()">Exportar CSV</button></div>
+  <div class="card"><div class="toolbar"><input class="search" id="logSearch" placeholder="Buscar ação, usuário ou entidade..." oninput="renderLogs()"></div><div class="tablewrap"><table><thead><tr><th>Data e hora</th><th>Usuário</th><th>Ação</th><th>Entidade</th><th>Detalhe</th></tr></thead><tbody id="logRows"></tbody></table></div></div>`});
+
+function renderLogs(){let q=($('#logSearch')?.value||'').toLowerCase();$('#logRows').innerHTML=db.logs.filter(l=>(l.date+l.user+l.action+l.entity+l.detail).toLowerCase().includes(q)).map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.user)}</td><td>${esc(l.action)}</td><td>${esc(l.entity)}</td><td>${esc(l.detail)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum registro de auditoria.</td></tr>'}
+function exportLogs(){let rows=[['Data','Usuário','Ação','Entidade','Detalhe'],...db.logs.map(l=>[l.date,l.user,l.action,l.entity,l.detail])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='dialethos-logs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+</script>
+<script>
+/* Governança › Arquitetura e dados */
+DH.register({id:'architecture',group:'Governança',icon:'⌘',label:'Arquitetura e dados',render:()=>{renderArchitecture()},
+html:`<div class="pagehead"><div><div class="eyebrow">Infraestrutura e dados</div><h1>Arquitetura e modelo de dados</h1><p class="sub">Visão conceitual da solução complementar ao CRM e ao site.</p></div></div>
+  <div class="card"><h3>Arquitetura proposta em três camadas</h3><div class="grid three" style="margin-top:16px"><div class="role"><b>01 • Apresentação</b><small>Interface web responsiva acessada pelo navegador por usuários autorizados.</small></div><div class="role"><b>02 • Aplicação</b><small>Regras de negócio, autenticação, RBAC, leads, propostas, valores e dashboards. API REST prevista no planejamento.</small></div><div class="role"><b>03 • Dados</b><small>Banco relacional para armazenamento das informações operacionais do Hub.</small></div></div><div class="notice" style="margin-top:16px">O Dialethos Hub complementa o CRM e o site institucional. Não os substitui. Integrações futuras podem ocorrer por APIs ou rotinas de sincronização.</div></div>
+  <div class="card" style="margin-top:16px"><h3>Entidades previstas no PCG</h3><div class="grid three" id="entities" style="margin-top:14px"></div></div>
+  <div class="card" style="margin-top:16px"><h3>Segurança da informação</h3><div class="grid three" style="margin-top:14px"><div class="role"><b>Confidencialidade</b><small>Autenticação, perfis e restrição a dados sensíveis.</small></div><div class="role"><b>Integridade</b><small>Histórico, logs e preservação das atualizações.</small></div><div class="role"><b>Disponibilidade</b><small>Backup periódico, monitoramento e recuperação.</small></div></div><ul class="bullet"><li>Comunicação HTTPS com certificado TLS em ambiente web.</li><li>Backup periódico, preferencialmente diário.</li><li>Logs de alterações de valores, status, atribuição de leads e permissões.</li><li>Controle de acesso baseado em perfis (RBAC).</li></ul></div>`});
+
+const entities=[['Cliente','Empresas ou pessoas que solicitam propostas'],['Lead','Oportunidade comercial recebida'],['Evento','Tema, data, local e formato do evento'],['Consultor','Profissional responsável pelo atendimento'],['Palestrante','Profissional cuja palestra é comercializada'],['Assessoria','Contato que informa valores e disponibilidade'],['Proposta','Proposta comercial enviada ao cliente'],['ValorPalestrante','Registro histórico de valores'],['HistoricoAtualizacao','Log de alterações de valor, responsável e data'],['StatusProposta','Classificação da proposta'],['Usuario','Usuários autorizados'],['PerfilAcesso','Permissões por perfil'],['TemplateEmail','Modelos padronizados de comunicação'],['LogSistema','Registro de ações relevantes']];
+function renderArchitecture(){$('#entities').innerHTML=entities.map(e=>`<div class="role"><b>${e[0]}</b><small>${e[1]}</small></div>`).join('');}
+</script>
+<script>
+/* Inicialização: relógio, módulos, rota inicial e redesenho responsivo */
+$('#today').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+DH.mount();
+$('#importFile').addEventListener('change',e=>{importBackup(e.target.files[0]);e.target.value=''});
+window.addEventListener('hashchange',()=>DH.show(location.hash.slice(1)));
+window.addEventListener('resize',debounce(()=>{const p=DH.pages[DH.current];if(p?.redraw)p.render()}));
+DH.show(location.hash.slice(1)||'dashboard');
+</script>
+</body>
+</html>

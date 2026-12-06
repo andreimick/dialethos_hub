@@ -1,0 +1,10 @@
+/* base.css — gerado a partir do arquivo original */
+:root{--navy:#142b4d;--blue:#2563eb;--cyan:#12b8c8;--ink:#172338;--muted:#718096;--bg:#f4f7fb;--line:#e5ebf3;--white:#fff;--green:#16a36a;--amber:#d99519;--red:#d84b55;--purple:#8064cf;--shadow:0 8px 28px rgba(20,43,77,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.sub{color:var(--muted);margin:0}
+.muted{color:var(--muted)}
+.footnote{font-size:11px;color:var(--muted);margin-top:15px}

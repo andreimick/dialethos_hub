@@ -1,0 +1,33 @@
+/* pages.css — gerado a partir do arquivo original */
+.chartbox{height:230px;position:relative;margin-top:12px}
+.chartbox canvas{width:100%;height:100%}
+.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.filter{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;overflow:auto;padding-bottom:8px}
+.kan-col{background:#edf1f7;border-radius:12px;padding:12px;min-height:300px}
+.kan-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;margin-bottom:12px}
+.count{background:white;border-radius:20px;padding:2px 7px;color:#66758a}
+.task{background:white;border:1px solid #e4eaf2;border-radius:9px;padding:12px;margin-bottom:9px;box-shadow:0 3px 10px #10274608;cursor:grab}
+.task strong{display:block;font-size:12px;margin-bottom:8px}
+.task small{color:var(--muted)}
+.taskfoot{display:flex;justify-content:space-between;margin-top:10px;align-items:center}
+.sprints{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.sprint{border:1px solid var(--line);border-radius:10px;padding:12px;background:white}
+.sprint b{color:var(--blue)}
+.sprint strong{display:block;font-size:18px;margin:6px 0}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.flowbox{padding:12px 15px;border:1px solid #cbd8e8;border-radius:9px;background:#f8fbff;min-width:125px;text-align:center;font-size:12px;font-weight:650}
+.arrow{color:#8ba0b9;font-size:19px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare h3{display:flex;justify-content:space-between}
+.bullet{padding-left:18px;color:#526174}
+.bullet li{margin:9px 0}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.rolegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.role{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+.role b{display:block;margin-bottom:6px;color:var(--navy)}
+.role small{color:var(--muted)}
+.req{display:grid;grid-template-columns:60px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.req b{color:var(--blue);font-size:11px}
+.req span{font-size:12px}
